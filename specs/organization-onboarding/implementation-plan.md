@@ -1,12 +1,12 @@
 # Organization Onboarding — Implementation and Test Plan
 
-**Status:** Approved by the owner for local implementation within the incremental delivery boundary. Not yet implemented. Remaining design/security gates and separate operational authorization still apply.
+**Status:** Approved by the owner for local implementation within the incremental delivery boundary. P1 is implemented locally and undergoing verification and incremental PR delivery; full onboarding is not complete. Remaining design/security gates and separate operational authorization still apply. See the [active P1 execution record](../../odd/tasks/p1-organization-creation.md) for observed checks, delivery boundaries and evidence gaps.
 **Approval evidence:** “apruebo la espec, y el plan para autorizar la implementacion”.
 **Baseline:** Initial documentation commit `0f396ee` on `develop`. [Behavior specification](spec.md) supplies acceptance IDs; G-01 is resolved by owner approval; remaining gates stay explicit.
 
 ## Recommendation
 
-This is an approved temporary execution plan, not a policy source. Follow the [documentation lifecycle](../../docs/agent-workflow.md#plan-closeout-and-archive): preserve outcomes/evidence and move durable information to its owner before optional archival after completion. This active, unimplemented plan was approved separately by the owner, not by the documentation reorganization.
+This is an approved temporary execution plan, not a policy source. Follow the [documentation lifecycle](../../docs/agent-workflow.md#plan-closeout-and-archive): preserve outcomes/evidence and move durable information to its owner before optional archival after completion. This active plan was approved separately by the owner, not by the documentation reorganization. P1 local implementation does not close P2–P5 or operational gates.
 
 Implement the full approved onboarding behavior incrementally, beginning with protected organization creation without invitation issuance. This first slice avoids coupling initial persistence to email delivery while preserving the independent creation flow. The owner approved this incremental delivery boundary.
 
@@ -84,7 +84,7 @@ Do not apply the invitation failure rule to authentication-link replacement: suc
 
 ## Test-first and verification plan
 
-There is currently no runnable application/test harness established by this documentation. No RED/GREEN, migration, provider, build, or functional-test result is claimed here.
+A local application and test harness now exist for P1. Observed RED/GREEN, migration, build and functional results, including failed or pending checks and unavailable independent reports, are recorded in the [P1 execution record](../../odd/tasks/p1-organization-creation.md). Local tests do not establish live-provider behavior; the remaining slices below retain their verification requirements.
 
 1. Select exact supported tool versions, Go module path, PostgreSQL/Flyway test execution, and OpenAPI validation/contract tools in the implementation proposal. Do not install or pin them merely to draft this plan.
 2. For each deterministic behavior with a runnable harness, observe a failing test before implementation, then GREEN and refactor. Assert output/errors, exit/status where applicable, and persisted side effects through the public boundary.
@@ -111,4 +111,4 @@ Before any real Supabase, Resend, DNS, hosting, or privileged bootstrap action, 
 
 ## Review decision
 
-The owner approved the specification and delivery boundary and authorized local implementation. G-01 is resolved. The approved scope retains pre-acceptance configuration only (G-02) and defers lost-factor recovery execution until its separate approvals (G-03). Review concrete contract/persistence/security proposals and resolve applicable G-04–G-05 policies before their implementation slices. G-06 engineering work should be proposed coherently rather than turning each table, helper, or file into a separate product question. No application code, dependency, schema, service, or additional commit has been created by this document.
+The owner approved the specification and delivery boundary and authorized local implementation. G-01 is resolved. The approved scope retains pre-acceptance configuration only (G-02) and defers lost-factor recovery execution until its separate approvals (G-03). Review concrete contract/persistence/security proposals and resolve applicable G-04–G-05 policies before their implementation slices. G-06 engineering work should be proposed coherently rather than turning each table, helper, or file into a separate product question. This plan does not itself establish delivery evidence. P1 source, dependencies, migrations and local delivery commits are tracked in the execution record; unfinished checks and provider/security gates remain explicit.

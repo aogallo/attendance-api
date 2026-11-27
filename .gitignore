@@ -1,6 +1,11 @@
 .atl/
 .DS_Store
+# Local configuration may contain secrets; the example contains only local defaults.
 .env
 .env.*
 !.env.example
 !.env.sample
+# Local Go build and coverage output.
+/bin/
+coverage.out
+coverage.html

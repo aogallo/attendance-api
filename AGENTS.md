@@ -6,7 +6,7 @@ Attendance API v2 is a new implementation of a configurable attendance platform 
 
 ## Current Project State
 
-This repository has approved technical foundations but no application implementation. Read the accepted decision index rather than reopening settled stack choices or assuming missing implementation exists. Onboarding specification and implementation-plan proposals still require their applicable approvals. The existing API v1 and client are outside this repository unless explicitly added or documented.
+This repository has approved technical foundations and a local P1 implementation of protected organization creation. The onboarding specification and incremental implementation plan have owner approval; full onboarding, provider-backed session enforcement and operational readiness remain incomplete. Read the accepted decision index and the active P1 execution record in `odd/tasks/p1-organization-creation.md` rather than reopening settled choices or treating local tests as live-provider evidence. The existing API v1 and client are outside this repository unless explicitly added or documented.
 
 ## Sources of Truth
 
