@@ -33,6 +33,10 @@ type JWTConfig struct {
 3. Compose the JWT verifier with a real `SessionVerifier` through `NewAuthenticator`. Nil and typed-nil dependencies are rejected. There is no default passing session verifier. Until P2 exists, executable wiring must fail closed, not call the JWT verifier alone to authorize writes.
 4. Extract the raw access token in the transport layer and call the composed verifier. On success, resolve local administrative identity and authority by **issuer plus subject**, not token roles, email, headers, or request-body assertions. This package owns no routes or Bearer parsing.
 
+`auth.Principal` remains verified provider/session evidence, including `SessionID`; it is not renamed to the organization's identity type. After the composed authenticator succeeds, the application guard passes only issuer and subject as `organization.Identity` using `organization.WithIdentity`. `organization.IdentityFromContext` rejects absent or incomplete identities before organization creation. Local repository authorization remains mandatory.
+
+Within `internal/auth`, `types.go` owns the shared principal, verifier interfaces and trust configuration; `errors.go` owns verification sentinels; `constants.go` names the existing size, timeout, cache and backoff limits. JWT-specific claims and cache state remain with their implementation. This file organization does not change verification or key-rotation policy.
+
 ## Verification and error contract
 
 JWT parsing and signature verification use `github.com/golang-jwt/jwt/v5`; JWKS parsing and key selection use `github.com/MicahParks/keyfunc/v3`. These are community libraries, not official Go or Supabase libraries. The package implements no cryptographic primitive.
