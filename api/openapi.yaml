@@ -1,0 +1,151 @@
+openapi: 3.1.0
+info:
+  title: Attendance API
+  version: 1.0.0
+  description: Local P1 contract. Operational administrative session enforcement and bootstrap require P2.
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: http://127.0.0.1:8080/api/v1
+    description: Local development only
+security:
+  - bearerAuth: []
+tags:
+  - name: Organizations
+    description: Platform-authorized organization onboarding.
+paths:
+  /organizations:
+    post:
+      operationId: createOrganization
+      summary: Create an organization without issuing an invitation
+      description: >-
+        Requires a verified password-plus-TOTP administrative session and an application-owned
+        Platform Administrator assignment. Creates no identity, invitation, role assignment,
+        Person, or schedule. Configuration remains unset. Not idempotent; do not automatically
+        retry after an unknown outcome. The local P1 executable returns 503 for administrative
+        writes until a trusted session-enforcement adapter is supplied by P2.
+      tags: [Organizations]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrganization'
+            example:
+              name: Colegio del Parque
+              initialAdministratorEmail: administracion@example.com
+      responses:
+        '201':
+          description: Organization committed; no invitation issued and no configuration defaults.
+          headers:
+            Cache-Control:
+              schema: {type: string, const: no-store}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          description: Missing or invalid credentials, or expired/revoked administrative session.
+          headers:
+            WWW-Authenticate:
+              schema: {type: string}
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '415':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Trusted Supabase identity, password and TOTP evidence; application authorization is separate.
+  schemas:
+    CreateOrganization:
+      type: object
+      additionalProperties: false
+      required: [name, initialAdministratorEmail]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Outer whitespace trimmed; nonempty after trimming; Unicode character limit; NUL (U+0000) is rejected with name invalid.
+        initialAdministratorEmail:
+          type: string
+          format: email
+          maxLength: 254
+          description: >-
+            Simple address, at most 254 UTF-8 bytes after outer whitespace trimming.
+            Preserve local part and lowercase domain. No display names or lists.
+    Organization:
+      type: object
+      additionalProperties: false
+      required: [id, name, initialAdministratorEmail, attendanceConfiguration, createdAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        initialAdministratorEmail:
+          type: string
+          format: email
+        attendanceConfiguration:
+          type: 'null'
+        createdAt:
+          type: string
+          format: date-time
+    Problem:
+      type: object
+      additionalProperties: false
+      required: [type, title, status, code]
+      properties:
+        type:
+          type: string
+          const: about:blank
+        title:
+          type: string
+        status:
+          type: integer
+        code:
+          type: string
+          enum: [invalid_json, unauthenticated, mfa_required, forbidden, request_too_large, unsupported_media_type, validation_failed, internal_error, dependency_unavailable]
+        errors:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [field, code]
+            properties:
+              field:
+                type: string
+                enum: [name, initialAdministratorEmail]
+              code:
+                type: string
+                enum: [required, invalid, too_long]
+  responses:
+    Problem:
+      description: >-
+        Rejected without the requested business mutation (400, 403, 413, 415, 422),
+        unavailable dependency (503), or internal/unknown persistence outcome (500).
+        Responses never include credentials or raw dependency errors. Request bodies are limited to 16 KiB.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'

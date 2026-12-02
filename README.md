@@ -1,6 +1,8 @@
 # Attendance API v2 — Start Here
 
-This is a greenfield API project. Spec-Driven Development (SDD) is an optional aid, not a requirement for contributing. Contributors do not need SDD knowledge, coding agents, or specialized tools. See [Working with a Coding Agent](docs/agent-workflow.md) for the shared expectations and optional workflow.
+This repository contains the local P1 implementation of organization creation. Start with [local development](docs/development.md) and the [P1 design and security boundary](docs/p1-design.md). Administrative writes in the executable remain unavailable until P2 provides verified session enforcement and restricted bootstrap; local tests do not prove hosted-provider readiness.
+
+Spec-Driven Development (SDD) is an optional aid, not a requirement for contributing. Contributors do not need SDD knowledge, coding agents, or specialized tools. See [Working with a Coding Agent](docs/agent-workflow.md) for the shared expectations and optional workflow.
 
 For contributors choosing to work with a coding agent, the suggested order is:
 
@@ -11,6 +13,6 @@ For contributors choosing to work with a coding agent, the suggested order is:
 5. Create the behavior-first spec with `prompts/02-create-organization-onboarding-spec.md`.
 6. Review the plan and tasks before enabling implementation.
 
-API v2 identifies the second generation of the implementation, not an HTTP path. It does not prescribe a `/v2` route prefix or any other API versioning strategy; those technical decisions require explicit owner approval.
+API v2 identifies the second generation of the implementation, not an HTTP path. The owner and PO approved `/api/v1` for the new HTTP contract, beginning with `POST /api/v1/organizations`. The Go module is `github.com/aogallo/attendance-api`; Go 1.26.4 is the minimum, not an exact-version lock. No compatibility with the old API/client is implied.
 
 The existing API v1 and client are outside this repository unless separately supplied. The agent cannot inspect or verify their internals from this greenfield repository alone.
